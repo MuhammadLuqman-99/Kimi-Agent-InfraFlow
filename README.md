@@ -1,73 +1,163 @@
-# React + TypeScript + Vite
+# InfraFlow - Visual Infrastructure Diagram Designer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A powerful, browser-based system architecture workflow designer for building infrastructure diagrams. Drag-and-drop cloud components onto an interactive canvas, connect them visually, and export your designs — all from your browser.
 
-Currently, two official plugins are available:
+**Live Demo:** [https://mqsno4bnnmvy2.ok.kimi.link](https://mqsno4bnnmvy2.ok.kimi.link)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**GitHub Repository:** [https://github.com/MuhammadLuqman-99/Kimi-Agent-InfraFlow](https://github.com/MuhammadLuqman-99/Kimi-Agent-InfraFlow)
 
-## React Compiler
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## What is InfraFlow?
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+InfraFlow is an Excalidraw-inspired diagram tool built specifically for **infrastructure and system architecture design**. Instead of generic shapes, it provides a library of **40+ infrastructure components** (servers, databases, load balancers, Kubernetes clusters, etc.) that you can drag onto a canvas, connect with lines, and arrange into clear architecture diagrams.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Use it to design:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Cloud infrastructure layouts (AWS, GCP, Azure style)
+- Microservice architecture diagrams
+- Network topology maps
+- System design documentation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Features
+
+### Interactive Canvas
+- Zoom, pan, and fit-view controls
+- Grid background with snap-to-grid alignment
+- MiniMap for navigating large diagrams
+
+### 40+ Infrastructure Components
+
+Organized into 8 categories:
+
+| Category | Components |
+|---|---|
+| **Compute** | Virtual Server, Function, Container, Kubernetes, Auto Scaling |
+| **Storage** | Object Storage, File System, Block Storage, Backup |
+| **Network** | VPC, Subnet, Load Balancer, CDN, DNS, Firewall, API Gateway |
+| **Database** | SQL Database, NoSQL DB, Cache, Search |
+| **Security** | IAM, WAF, Encryption, Certificate, Secrets |
+| **Analytics** | Monitoring, Logging, Analytics, Queue, Stream |
+| **Integration** | Event Bus, Workflow, Notification, Email |
+| **Generic** | User, Client, Mobile, Rectangle, Text |
+
+### Drawing & Editing
+- **Drag & drop** components from the sidebar library onto the canvas
+- **Connect** components with animated, styled connection lines
+- **Properties panel** to edit labels, descriptions, and colors per component
+- **Multi-selection** support for batch operations
+- Delete components with `Delete` or `Backspace`
+
+### History & Export
+- **Undo / Redo** with full history tracking (`Ctrl+Z` / `Ctrl+Y`)
+- **Export** diagrams as PNG, SVG, or JSON
+- Clear canvas or start a new diagram at any time
+
+### Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `V` | Select tool |
+| `H` | Pan tool |
+| `C` | Connect tool |
+| `G` | Toggle grid |
+| `S` | Toggle snap-to-grid |
+| `F` | Fit view |
+| `+` / `-` | Zoom in / out |
+| `Ctrl+Z` | Undo |
+| `Ctrl+Y` | Redo |
+| `Ctrl+N` | New diagram |
+| `Ctrl+E` | Export |
+| `Delete` | Delete selected |
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| [React 19](https://react.dev/) | UI framework |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
+| [Vite](https://vite.dev/) | Build tool & dev server |
+| [React Flow (@xyflow/react)](https://reactflow.dev/) | Interactive node-based canvas |
+| [Tailwind CSS](https://tailwindcss.com/) | Styling |
+| [Radix UI](https://www.radix-ui.com/) | Accessible UI primitives |
+| [Lucide React](https://lucide.dev/) | Icon library |
+| [html-to-image](https://github.com/bubkoo/html-to-image) | PNG/SVG export |
+| [Sonner](https://sonner.emilkowal.dev/) | Toast notifications |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- npm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/MuhammadLuqman-99/Kimi-Agent-InfraFlow.git
+cd Kimi-Agent-InfraFlow
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Build for Production
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+The output will be in the `dist/` folder, ready to deploy to any static hosting service.
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── canvas/          # FlowCanvas - main diagram area
+│   ├── dialogs/         # Export dialog
+│   ├── nodes/           # Custom infrastructure node renderer
+│   ├── panels/          # Component library & properties panel
+│   ├── toolbar/         # Top toolbar with tools & actions
+│   └── ui/              # Reusable UI components (shadcn/ui)
+├── data/
+│   └── components.ts    # 40+ infrastructure component definitions
+├── hooks/
+│   ├── useHistory.ts    # Undo/redo history management
+│   └── use-mobile.ts    # Mobile detection hook
+├── types/
+│   └── index.ts         # TypeScript type definitions
+├── lib/
+│   └── utils.ts         # Utility functions
+├── App.tsx              # Main application component
+└── main.tsx             # Entry point
+```
+
+---
+
+## License
+
+This project is open source and available for personal and educational use.
+
+---
+
+Made by [MuhammadLuqman-99](https://github.com/MuhammadLuqman-99)
